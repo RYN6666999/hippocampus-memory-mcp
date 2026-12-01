@@ -141,7 +141,7 @@ export async function executeGuardedUpsert(db: SQL, input: UpsertInput) {
 
   const belongsInserted = await db`
     INSERT INTO links (from_page_id, to_page_id, link_type, link_source)
-    VALUES (${pageId}, ${hubId}, 'belongs_to', 'mcp-write-gate')
+    VALUES (${pageId}, ${hubId}, 'belongs_to', 'manual')
     ON CONFLICT DO NOTHING
     RETURNING id
   `;
@@ -151,8 +151,8 @@ export async function executeGuardedUpsert(db: SQL, input: UpsertInput) {
     const targetId = idBySlug.get(relSlug)!;
     const relInserted = await db`
       INSERT INTO links (from_page_id, to_page_id, link_type, link_source)
-      VALUES (${pageId}, ${targetId}, 'related_to', 'mcp-write-gate'),
-             (${targetId}, ${pageId}, 'related_to', 'mcp-write-gate')
+      VALUES (${pageId}, ${targetId}, 'related_to', 'manual'),
+             (${targetId}, ${pageId}, 'related_to', 'manual')
       ON CONFLICT DO NOTHING
       RETURNING id
     `;
