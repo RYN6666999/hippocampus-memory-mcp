@@ -59,6 +59,16 @@ bun run mcp       # Start MCP stdio server
 
 ---
 
+## Offline Graph Bootstrapping (with Graphify)
+
+在實戰環境中，既有知識庫往往已經累積大量「無連結孤兒筆記」（以作者個人腦庫為例，初期 **2,251 頁中有 96%（2,171 頁）為孤兒頁**，純關鍵字搜尋難以發揮作用）。
+
+本系統採用 **Offline Bootstrapping + Online Governance** 的雙層解耦設計，而不將 LLM 抽圖引擎耦合進 MCP Runtime：
+1. **離線冷啟動層（Graphify）**：對淨化後的核心筆記（565 頁）執行語意抽圖與社區聚類（產出 `315 nodes / 178 edges / 144 communities`），經 `get_page` 存在性驗證後反寫突觸邊與社區標籤回 PostgreSQL，打通歷史孤島。
+2. **線上治理層（Hippocampus v4 MCP）**：保持 **Zero-LLM、單一 PostgreSQL + pgvector 依賴、低延遲**，透過 `A-MEM Write Gate` 從寫入源頭鎖死不變量（防止未來再長出孤兒），並以 `consolidate` 進行無 LLM 睡眠蒸餾。
+
+---
+
 ## Benchmark Results (12 Golden Queries, Warm Connection)
 
 | Engine | Recall@5 | MRR@5 | P50 Latency | P95 Latency | Notes |
