@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ex01",
+    "category": "mixed-ascii-cjk",
+    "query": "MCP Server 與 Write Gate 不變量設計",
+    "expectedSlugs": ["wiki/specs/mcp-write-gate"]
+  },
+  {
+    "id": "ex02",
+    "category": "long-cjk",
+    "query": "請問如何解決長期記憶檢索時新舊文件衝突的問題",
+    "expectedSlugs": ["wiki/concepts/canary-conflict-resolution"]
+  },
+  {
+    "id": "ex03",
+    "category": "tech-infra",
+    "query": "pgvector HNSW 索引與 GIN tsvector 混合排序",
+    "expectedSlugs": ["wiki/concepts/hybrid-retrieval-architecture"]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "name": "hippocampus-memory-mcp",
+  "version": "0.4.0",
+  "module": "src/server/mcp.ts",
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "bench": "bun eval/benchmark.ts",
+    "mcp": "bun src/server/mcp.ts",
+    "consolidate": "bun src/cli/consolidate.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
